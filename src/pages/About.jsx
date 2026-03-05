@@ -4,108 +4,145 @@ import Button from '../components/common/Button';
 import { founder, doctors, visionMission, sustainability, location, trust } from '../data/about';
 import aboutBanner from '../assets/images/home-banner-3.jpg';
 
+const doctorImages = {
+  'Dr. Parthasarathy': '/images/Dr-Parthasarathy.jpg',
+  'Dr. Saraniya Parthasarathy': '/images/Dr-SaraniyaParthasarathy.jpg'
+};
+
 const About = () => {
   return (
     <div>
       {/* Hero Banner */}
-      <section className="relative h-[60vh]">
-        <div 
+      <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
+        <motion.div 
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.5 }}
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${aboutBanner})` }}
         >
-          <div className="absolute inset-0 bg-black/50 overlay-gradient-dark" />
-        </div>
-        <div className="relative z-10 h-full flex items-center justify-center">
-          <div className="text-center text-white px-4">
-            <motion.h1 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-6xl font-bold mb-4"
-            >
-              About Us
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-xl opacity-90"
-            >
-              Discover the story behind SDJ Ayurvedalaya
-            </motion.p>
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/70" />
+        </motion.div>
+        <div className="relative z-10 text-center text-white px-4 max-w-4xl">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-sm uppercase tracking-[0.4em] text-white/70 mb-4 font-semibold"
+          >
+            Since 2014
+          </motion.p>
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+            className="text-5xl md:text-7xl font-display font-bold mb-6 text-shadow-lg"
+          >
+            About Us
+          </motion.h1>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="w-24 h-1 bg-[#d4a84b] mx-auto rounded-full"
+          />
         </div>
       </section>
 
       {/* Founder Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+      <section className="py-24 bg-white relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid md:grid-cols-[55%_45%] gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
               viewport={{ once: true }}
+              className="space-y-6 order-2 md:order-1"
             >
-              <img
-                src={founder.image}
-                alt={founder.name}
-                className="rounded-lg shadow-xl w-full"
-              />
+              <div className="space-y-2">
+                <span className="text-[#d4a84b] font-semibold tracking-[0.3em] text-xs uppercase">Our Inspiration</span>
+                <h2 className="text-4xl md:text-5xl font-display text-[#4a2c14] leading-tight">{founder.name}</h2>
+                <div className="w-20 h-1 bg-gradient-to-r from-[#d4a84b] to-[#b8860b] rounded-full" />
+              </div>
+              <p className="text-xl text-[#2d5a3d] font-medium italic">Founder of SDJ Ayurvedalaya</p>
+              <div className="space-y-4 text-gray-600 text-lg leading-relaxed">
+                <p>{founder.description}</p>
+                <div className="pt-4">
+                  <p className="text-[#4a2c14] font-semibold italic">"The whole problem of life is that we are trying to be someone else. You are already what you want to be."</p>
+                  <p className="text-sm text-gray-400 mt-2">— Pujya Swamiji</p>
+                </div>
+              </div>
             </motion.div>
+
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
               viewport={{ once: true }}
+              className="relative group order-1 md:order-2"
             >
-              <h2 className="text-3xl font-bold text-[#4a2c14] mb-2">{founder.name}</h2>
-              <p className="text-lg text-[#2d5a3d] mb-4">{founder.title}</p>
-              <p className="text-gray-600 leading-relaxed">{founder.description}</p>
+              <div className="absolute -inset-4 bg-[#f5f0e8] rounded-2xl -z-10 transition-transform duration-500 group-hover:scale-105" />
+              <div className="relative rounded-xl overflow-hidden shadow-2xl">
+                <img
+                  src="/images/Founder.jpg"
+                  alt="Swami Dayananda Saraswati"
+                  className="w-full h-auto object-cover rounded-[12px] transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+              </div>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Doctors Section */}
-      <section className="py-20 bg-[#f5f0e8]">
-        <div className="container mx-auto px-4">
+      <section className="py-[100px] bg-[#f5f0e8] relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-16 space-y-4"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-[#4a2c14] mb-4">Our Medical Team</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">Experienced practitioners dedicated to authentic Ayurvedic healing</p>
+            <span className="text-[#d4a84b] font-semibold tracking-[0.35em] text-xs uppercase">Expert Oversight</span>
+            <h2 className="text-4xl md:text-5xl font-display text-[#4a2c14]">Our Medical Team</h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-[#d4a84b] to-[#b8860b] rounded-full mx-auto" />
+            <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
+              Our center is led by senior Vaidyas with decades of experience in classical Panchakarma and Ayurvedic lineage.
+            </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-[1100px] mx-auto">
             {doctors.map((doctor, index) => (
               <motion.div
                 key={doctor.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.1, duration: 0.8, ease: "easeOut" }}
                 viewport={{ once: true }}
-                className="bg-white rounded-lg overflow-hidden shadow-lg"
+                className="w-full"
               >
-                <div className="md:flex">
-                  <div className="md:w-1/3">
+                <div className="flex flex-col items-stretch gap-6 p-8 bg-white rounded-2xl shadow-[0_12px_30px_rgba(0,0,0,0.08)] h-full">
+                  <div className="w-full h-[260px] overflow-hidden rounded-[12px] flex-shrink-0">
                     <img
-                      src={doctor.image}
+                      src={doctorImages[doctor.name] || doctor.image}
                       alt={doctor.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top rounded-[12px]"
                     />
                   </div>
-                  <div className="p-6 md:w-2/3">
-                    <h3 className="text-xl font-bold text-[#4a2c14]">{doctor.name}</h3>
-                    <p className="text-[#2d5a3d] font-medium">{doctor.title}</p>
-                    <p className="text-sm text-gray-500 mb-2">{doctor.qualifications}</p>
-                    <p className="text-sm text-gray-600 mb-3">{doctor.experience}</p>
-                    <p className="text-gray-600 text-sm">{doctor.description}</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="flex flex-col gap-[14px]">
+                    <div className="space-y-1">
+                      <h3 className="text-[30px] font-display font-semibold text-[#4a2c14] leading-tight">{doctor.name}</h3>
+                      <p className="text-[#d4a84b] font-medium text-[15px] tracking-wide">{doctor.title}</p>
+                    </div>
+                    <div className="space-y-2 text-base leading-[1.6] text-gray-600">
+                      <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#d4a84b] rounded-full" /> {doctor.qualifications}</p>
+                      <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#d4a84b] rounded-full" /> {doctor.experience}</p>
+                    </div>
+                    <p className="text-base leading-[1.6] text-gray-600 max-w-[520px]">{doctor.description}</p>
+                    <div className="flex flex-wrap gap-[10px] pt-2">
                       {doctor.specialties.map((specialty) => (
-                        <span key={specialty} className="px-2 py-1 bg-[#f5f0e8] text-[#4a2c14] text-xs rounded">
+                        <span key={specialty} className="px-[14px] py-1.5 bg-[#f5efe7] text-[#4a2c14] text-xs rounded-[20px]">
                           {specialty}
                         </span>
                       ))}
@@ -163,34 +200,37 @@ const About = () => {
       </section>
 
       {/* Sustainability */}
-      <section className="py-20 bg-[#2d5a3d] text-white">
-        <div className="container mx-auto px-4">
+      <section className="py-24 bg-[#1a3a28] text-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full translate-x-1/2 -translate-y-1/2" />
+        <div className="container mx-auto px-4 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-16 space-y-4"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">{sustainability.title}</h2>
-            <p className="opacity-90 max-w-2xl mx-auto">{sustainability.description}</p>
+            <span className="text-[#d4a84b] font-semibold tracking-[0.35em] text-xs uppercase">Conscious Living</span>
+            <h2 className="text-4xl md:text-5xl font-display">{sustainability.title}</h2>
+            <div className="w-24 h-1 bg-[#d4a84b] mx-auto rounded-full opacity-60" />
+            <p className="opacity-90 max-w-2xl mx-auto text-lg leading-relaxed">{sustainability.description}</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {sustainability.initiatives.map((initiative, index) => (
               <motion.div
                 key={initiative.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.1, duration: 0.7 }}
                 viewport={{ once: true }}
-                className="bg-white/10 p-6 rounded-lg"
+                className="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-all duration-300"
               >
-                {index === 0 && <Leaf className="w-10 h-10 mb-4 text-[#d4a84b]" />}
-                {index === 1 && <Sun className="w-10 h-10 mb-4 text-[#d4a84b]" />}
-                {index === 2 && <Sun className="w-10 h-10 mb-4 text-[#d4a84b]" />}
-                {index === 3 && <Bird className="w-10 h-10 mb-4 text-[#d4a84b]" />}
-                <h3 className="text-lg font-bold mb-2">{initiative.title}</h3>
-                <p className="text-sm opacity-90">{initiative.description}</p>
+                {index === 0 && <Leaf className="w-12 h-12 mb-6 text-[#d4a84b]" />}
+                {index === 1 && <Sun className="w-12 h-12 mb-6 text-[#d4a84b]" />}
+                {index === 2 && <Sun className="w-12 h-12 mb-6 text-[#d4a84b]" />}
+                {index === 3 && <Bird className="w-12 h-12 mb-6 text-[#d4a84b]" />}
+                <h3 className="text-xl font-display font-bold mb-3">{initiative.title}</h3>
+                <p className="text-sm opacity-80 leading-relaxed">{initiative.description}</p>
               </motion.div>
             ))}
           </div>

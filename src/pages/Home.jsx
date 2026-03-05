@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ArrowRight, Heart, Users, Globe, Leaf } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, Heart, Users, Globe, Leaf, CheckCircle2 } from 'lucide-react';
 import Button from '../components/common/Button';
 import homeBanner1 from '../assets/images/home-banner-1.jpg';
 import homeBanner2 from '../assets/images/home-banner-2.jpg';
 import homeBanner3 from '../assets/images/home-banner-3.jpg';
-import aboutIntro from '../assets/images/about-intro.jpg';
 import treatmentBanner2 from '../assets/images/treatment-banner.jpg';
 import wellness from '../assets/images/vihara.jpg';
 import room1 from '../assets/images/about-intro.jpg';
+import founderPortrait from '../assets/images/founder-portrait.jpg';
+import teamJourney from '../assets/images/team-journey.jpg';
 
 const banners = [
   {
@@ -75,6 +76,33 @@ const countryFlags = [
   { code: "NZ", name: "New Zealand", flag: "🇳🇿" }
 ];
 
+const journeyHighlights = [
+  {
+    title: 'Authentic Ayurveda Experience',
+    description: 'Immerse yourself in traditional Ayurveda practices in the perfect healing environment.'
+  },
+  {
+    title: 'Expert Medical Team',
+    description: 'Benefit from the expertise of Dr. Parthasarathy and Dr. Saraniya, supported by a highly trained medical staff.'
+  },
+  {
+    title: 'Perfect Locale',
+    description: 'Located in a peaceful 16-acre campus in the Western Ghats, offering a calm and natural healing environment.'
+  },
+  {
+    title: 'Eco-Friendly and Sustainable',
+    description: 'Our campus follows sustainable practices and promotes an eco-friendly lifestyle.'
+  },
+  {
+    title: 'Comfortable Accommodations',
+    description: 'Guests enjoy well-maintained cottages, rooms, and treatment facilities designed for healing and relaxation.'
+  },
+  {
+    title: 'Global Trust',
+    description: 'With over 12 years of service, SDJ Ayurvedalaya has treated more than 1900 patients from 46+ countries.'
+  }
+];
+
 const Home = () => {
   const [currentBanner, setCurrentBanner] = useState(0);
 
@@ -95,55 +123,52 @@ const Home = () => {
 
   return (
     <div>
-      {/* Hero Banner */}
-      <section className="relative h-screen overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentBanner}
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1 }}
-            transition={{ duration: 1.2 }}
-            className="absolute inset-0"
-          >
-            <div 
-              className="absolute inset-0 bg-cover bg-center parallax-bg"
-              style={{ backgroundImage: `url(${banners[currentBanner].image})` }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/70" />
+      <section className="relative min-h-[90vh] overflow-hidden">
+        <div className="absolute inset-0 flex transition-transform duration-700 ease-in-out" style={{ transform: `translateX(-${currentBanner * 100}%)` }}>
+          {banners.map((banner) => (
+            <div key={banner.id} className="relative min-w-full h-full flex-shrink-0">
+              <div 
+                className="absolute inset-0 bg-cover bg-center parallax-bg"
+                style={{ backgroundImage: `url(${banner.image})` }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/70" />
+              </div>
             </div>
-          </motion.div>
-        </AnimatePresence>
+          ))}
+        </div>
 
         {/* Decorative Elements */}
         <div className="absolute top-20 left-10 w-32 h-32 border border-white/20 rounded-full animate-float hidden lg:block" />
         <div className="absolute bottom-32 right-16 w-24 h-24 border border-white/10 rounded-full animate-float hidden lg:block" style={{ animationDelay: '1s' }} />
         <div className="absolute top-40 right-1/4 w-16 h-16 border border-white/10 rotate-45 hidden lg:block" />
 
-        <div className="relative z-10 h-full flex items-center justify-center">
+        <div className="relative z-10 min-h-[90vh] flex items-center justify-center">
           <div className="text-center text-white px-4 max-w-4xl">
-            <motion.div
-              key={`text-${currentBanner}`}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-            >
-              <p className="text-xl md:text-2xl font-medium mb-4 tracking-wider text-shadow-md">{banners[currentBanner].title}</p>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 font-heading leading-tight text-shadow-lg">
-                {banners[currentBanner].subtitle}
-              </h1>
-              <p className="text-lg md:text-xl max-w-2xl mx-auto mb-10 opacity-95 leading-relaxed text-shadow-md">
-                {banners[currentBanner].description}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button href="/reservation" variant="primary" size="lg">
-                  Book Your Stay
-                </Button>
-                <Button href="/treatments" variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#4a2c14]">
-                  Explore Treatments
-                </Button>
-              </div>
-            </motion.div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`text-${currentBanner}`}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.7 }}
+              >
+                <p className="text-xl md:text-2xl font-medium mb-4 tracking-wider text-shadow-md">{banners[currentBanner].title}</p>
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 font-heading leading-tight text-shadow-lg">
+                  {banners[currentBanner].subtitle}
+                </h1>
+                <p className="text-lg md:text-xl max-w-2xl mx-auto mb-10 opacity-95 leading-relaxed text-shadow-md">
+                  {banners[currentBanner].description}
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Button href="/reservation" variant="primary" size="lg">
+                    Book Your Stay
+                  </Button>
+                  <Button href="/treatments" variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#4a2c14]">
+                    Explore Treatments
+                  </Button>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 
@@ -246,22 +271,18 @@ const Home = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
               viewport={{ once: true }}
-              className="relative"
+              className="relative rounded-[16px] overflow-hidden group shadow-2xl h-full"
             >
-              <div className="absolute -top-4 -left-4 w-full h-full border-2 border-[#d4a84b]/30 rounded-lg" />
               <img
-                src={aboutIntro}
-                alt="SDJ Ayurvedalaya Campus"
-                className="rounded-lg shadow-xl relative z-10"
+                src={founderPortrait}
+                alt="Pujya Swami Dayananda Saraswati"
+                className="w-full h-full object-cover transition-all duration-500 group-hover:brightness-[1.05]"
               />
-              <div className="absolute -bottom-6 -right-6 bg-[#4a2c14] text-white p-6 rounded-lg shadow-xl">
-                <p className="text-4xl font-bold font-display">2014</p>
-                <p className="text-sm opacity-80">Established</p>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-tr from-black/20 to-transparent pointer-events-none" />
             </motion.div>
           </div>
         </div>
@@ -346,6 +367,52 @@ const Home = () => {
         </div>
       </section>
 
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-[55%_45%] gap-8 items-stretch">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
+              viewport={{ once: true }}
+              className="h-full"
+            >
+              <div className="h-full min-h-[560px] rounded-xl overflow-hidden">
+                <img
+                  src={teamJourney}
+                  alt="SDJ Ayurvedalaya Team"
+                  className="w-full h-full object-cover transition-transform duration-500 ease-in-out hover:scale-[1.02]"
+                />
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
+              viewport={{ once: true }}
+              className="h-full bg-[#f5f0e8] rounded-xl p-8 md:p-10 flex flex-col justify-center"
+            >
+              <h2 className="font-display text-[36px] leading-tight text-[#4a2c14] mb-8">
+                Your Journey to Holistic Healing Begins Here
+              </h2>
+
+              <div className="space-y-4">
+                {journeyHighlights.map((item) => (
+                  <div key={item.title} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#2d5a3d] mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-base text-[#4a2c14] leading-[1.3]">{item.title}</p>
+                      <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* Wave Divider Inverted */}
       <div className="relative">
         <svg className="absolute top-0 left-0 w-full h-12 md:h-16 text-white" viewBox="0 0 1440 80" preserveAspectRatio="none">
@@ -377,9 +444,14 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.03 }}
                 viewport={{ once: true }}
-                className="flex items-center gap-3 px-4 py-3 bg-[#f5f0e8] rounded-xl hover:bg-[#4a2c14] hover:text-white transition-all cursor-default group"
+                className="flex items-center gap-[10px] px-4 py-3 bg-[#f5f0e8] rounded-xl hover:bg-[#4a2c14] hover:text-white transition-all cursor-default group"
               >
-                <span className="text-2xl">{country.flag}</span>
+                <img
+                  src={`https://flagcdn.com/${country.code.toLowerCase()}.svg`}
+                  alt={`${country.name} flag`}
+                  className="w-[22px] h-auto rounded-[2px] object-cover"
+                  loading="lazy"
+                />
                 <span className="font-medium text-sm">{country.name}</span>
               </motion.div>
             ))}
@@ -398,7 +470,7 @@ const Home = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-green relative overflow-hidden">
+      <section className="py-[100px] bg-gradient-green relative overflow-hidden">
         {/* Decorative elements */}
         <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/2 translate-y-1/2" />
@@ -411,18 +483,28 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 font-display text-white">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-display text-[#FFFFFF]">
               Begin Your Healing Journey
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-[#d4a84b] to-[#b8860b] rounded-full mx-auto mb-8" />
-            <p className="text-xl opacity-90 mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-3 mb-8 max-w-[520px] mx-auto text-base md:text-lg text-[rgba(255,255,255,0.9)] leading-relaxed">
               Take the first step towards better health. Our team is here to guide you through your Ayurvedic journey.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button href="/reservation" variant="primary" size="lg" className="bg-white text-[#4a2c14] hover:bg-gray-100 shadow-xl hover:shadow-2xl">
-                Book a Consultation
+            <div className="flex justify-center items-center gap-4">
+              <Button
+                href="/reservation"
+                variant="primary"
+                size="lg"
+                className="bg-[#FFFFFF] !text-[#1F3D2B] rounded-lg px-[30px] py-[14px] text-base font-semibold hover:bg-[#F3F3F3] hover:-translate-y-0.5 transition-all duration-[250ms] ease-in-out shadow-xl"
+              >
+                Book Your Stay
               </Button>
-              <Button href="/contact" variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#2d5a3d]">
+              <Button
+                href="/contact"
+                variant="outline"
+                size="lg"
+                className="bg-transparent border-[1.5px] border-white text-white rounded-lg px-7 py-[14px] text-base font-medium hover:bg-white/10 hover:text-white transition-all duration-[250ms] ease-in-out"
+              >
                 Contact Us
               </Button>
             </div>

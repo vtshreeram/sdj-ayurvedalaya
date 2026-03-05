@@ -29,14 +29,14 @@ const Header = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-white/95 backdrop-blur-md shadow-md py-2' 
-            : 'bg-transparent py-4'
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-center transition-all duration-300 px-8 py-4 min-h-[72px] ${
+          isScrolled
+            ? 'bg-white/95 backdrop-blur-md shadow-md'
+            : 'bg-transparent'
         }`}
       >
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-6">
             <Link to="/" className="flex items-center">
               <img 
                 src={logo} 
@@ -45,12 +45,12 @@ const Header = () => {
               />
             </Link>
 
-            <nav className="hidden md:flex items-center space-x-8">
+            <nav className="hidden md:flex items-center gap-9">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
                   to={item.path}
-                  className={`relative font-medium transition-all duration-300 link-underline ${
+                  className={`relative inline-flex items-center justify-center font-normal text-base leading-[1.2] transition-all duration-300 link-underline ${
                     location.pathname === item.path
                       ? 'text-[#4a2c14]'
                       : isScrolled
