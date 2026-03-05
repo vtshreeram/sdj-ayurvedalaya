@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import logo from '../../assets/images/logo.png';
+import Button from '../common/Button';
 
 const navItems = [
   { name: 'About Us', path: '/about' },
@@ -29,53 +30,69 @@ const Header = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-center transition-all duration-300 px-8 py-4 min-h-[72px] ${
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-center transition-all duration-300 px-8 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-md'
-            : 'bg-transparent'
+            ? 'bg-white/95 backdrop-blur-md shadow-md py-3'
+            : 'bg-transparent py-5'
         }`}
       >
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between gap-6">
-            <Link to="/" className="flex items-center">
-              <img 
-                src={logo} 
-                alt="SDJ Ayurvedalaya" 
-                className={`transition-all duration-300 ${isScrolled ? 'h-12' : 'h-16'}`}
-              />
+        <div className="container mx-auto px-4 relative">
+          <div className="flex items-center justify-between">
+            {/* Logo Container */}
+            <Link to="/" className="relative z-50 group block">
+              <div className="relative">
+                <img 
+                  src={logo} 
+                  alt="SDJ Ayurvedalaya" 
+                  className={`transition-all duration-500 ease-in-out object-contain origin-top-left ${
+                    isScrolled 
+                      ? 'h-14 relative translate-y-0' 
+                      : 'h-32 absolute -top-5 left-0'
+                  }`}
+                />
+                {/* Invisible spacer to maintain layout width when logo is absolute */}
+                <div className={`transition-all duration-500 ${isScrolled ? 'w-0' : 'w-32'}`} aria-hidden="true" />
+              </div>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-9">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className={`relative inline-flex items-center justify-center font-normal text-base leading-[1.2] transition-all duration-300 link-underline ${
-                    location.pathname === item.path
-                      ? 'text-[#4a2c14]'
-                      : isScrolled
-                        ? 'text-gray-700 hover:text-[#4a2c14]'
-                        : 'text-[#4a2c14] hover:text-[#6b3d1f]'
-                  }`}
-                >
-                  {item.name}
-                  {location.pathname === item.path && (
-                    <motion.div
-                      layoutId="underline"
-                      className="absolute left-0 right-0 -bottom-1 h-0.5 bg-[#4a2c14]"
-                    />
-                  )}
-                </Link>
-              ))}
-            </nav>
+            {/* Nav & Action */}
+            <div className="flex items-center gap-8">
+              <nav className="hidden md:flex items-center gap-8">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={`relative inline-flex items-center justify-center font-normal text-base leading-[1.2] transition-all duration-300 link-underline ${
+                      location.pathname === item.path
+                        ? 'text-[#4a2c14] font-medium'
+                        : isScrolled
+                          ? 'text-gray-700 hover:text-[#4a2c14]'
+                          : 'text-[#4a2c14] hover:text-[#6b3d1f]'
+                    }`}
+                  >
+                    {item.name}
+                    {location.pathname === item.path && (
+                      <motion.div
+                        layoutId="underline"
+                        className="absolute left-0 right-0 -bottom-1 h-0.5 bg-[#4a2c14]"
+                      />
+                    )}
+                  </Link>
+                ))}
+              </nav>
 
-            <button
-              className="md:hidden p-2"
-              onClick={() => setIsMobileMenuOpen(true)}
-              aria-label="Open menu"
-            >
-              <Menu className={`w-6 h-6 ${isScrolled ? 'text-gray-700' : 'text-[#4a2c14]'}`} />
-            </button>
+              <div className="hidden md:block">
+                <Button href="/contact" variant="primary">Contact Us</Button>
+              </div>
+
+              <button
+                className="md:hidden p-2"
+                onClick={() => setIsMobileMenuOpen(true)}
+                aria-label="Open menu"
+              >
+                <Menu className={`w-6 h-6 ${isScrolled ? 'text-gray-700' : 'text-[#4a2c14]'}`} />
+              </button>
+            </div>
           </div>
         </div>
       </header>

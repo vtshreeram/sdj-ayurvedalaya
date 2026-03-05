@@ -36,7 +36,7 @@ const Gallery = () => {
 
       {/* Categories */}
       <section className="py-8 bg-white sticky top-0 z-30 shadow-sm">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <div className="flex flex-wrap justify-center gap-3">
             {galleryCategories.map((category) => (
               <button
@@ -57,7 +57,7 @@ const Gallery = () => {
 
       {/* Gallery Grid */}
       <section className="py-16">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <motion.div 
             layout
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"

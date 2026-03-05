@@ -47,7 +47,7 @@ const Contact = () => {
 
       {/* Contact Info */}
       <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
@@ -94,7 +94,7 @@ const Contact = () => {
 
       {/* Contact Form & Info */}
       <section className="py-16 bg-[#faf7f2]">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Form */}
             <motion.div
@@ -217,7 +217,7 @@ const Contact = () => {
                     <span>appointments@sdjayur.com</span>
                   </p>
                 </div>
-                <Button href="/reservation" variant="primary" className="mt-6 bg-white text-[#4a2c14] hover:bg-gray-100">
+                <Button href="/reservation" variant="white" className="mt-6 w-full justify-center">
                   Book Appointment
                 </Button>
               </div>

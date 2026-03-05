@@ -218,7 +218,7 @@ const Home = () => {
       {/* Stats Section */}
       <section className="py-16 bg-gradient-warm relative">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#4a2c14]/20 to-transparent" />
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <motion.div
@@ -246,7 +246,7 @@ const Home = () => {
         <div className="absolute top-0 left-0 w-32 h-32 bg-[#4a2c14]/5 rounded-br-full -translate-x-full" />
         <div className="absolute bottom-0 right-0 w-32 h-32 bg-[#4a2c14]/5 rounded-tl-full translate-x-full" />
         
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -278,7 +278,7 @@ const Home = () => {
               className="relative rounded-[16px] overflow-hidden group shadow-2xl h-full"
             >
               <img
-                src={founderPortrait}
+                src="https://www.sdjayur.com/wp-content/themes/sdj-ayurvedalaya/images/about-img.jpg"
                 alt="Pujya Swami Dayananda Saraswati"
                 className="w-full h-full object-cover transition-all duration-500 group-hover:brightness-[1.05]"
               />
@@ -297,7 +297,7 @@ const Home = () => {
 
       {/* Services Highlight */}
       <section className="py-24 bg-[#f5f0e8]">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -368,7 +368,7 @@ const Home = () => {
       </section>
 
       <section className="py-24 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <div className="grid lg:grid-cols-[55%_45%] gap-8 items-stretch">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -379,7 +379,7 @@ const Home = () => {
             >
               <div className="h-full min-h-[560px] rounded-xl overflow-hidden">
                 <img
-                  src={teamJourney}
+                  src="https://www.sdjayur.com/wp-content/themes/sdj-ayurvedalaya/images/team.jpg"
                   alt="SDJ Ayurvedalaya Team"
                   className="w-full h-full object-cover transition-transform duration-500 ease-in-out hover:scale-[1.02]"
                 />
@@ -422,7 +422,7 @@ const Home = () => {
 
       {/* Country Flags */}
       <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -477,7 +477,7 @@ const Home = () => {
         <div className="absolute top-1/2 left-1/4 w-4 h-4 bg-[#d4a84b] rounded-full opacity-50" />
         <div className="absolute top-1/3 right-1/3 w-3 h-3 bg-[#d4a84b] rounded-full opacity-30" />
         
-        <div className="container mx-auto px-4 text-center relative z-10">
+        <div className="max-w-[1200px] mx-auto px-6 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

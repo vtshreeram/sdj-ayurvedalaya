@@ -39,7 +39,7 @@ const Testimonials = () => {
 
       {/* Stats */}
       <section className="py-12 bg-[#4a2c14]">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { value: stats.yearsOfService, label: "Years of Service" },
@@ -55,8 +55,8 @@ const Testimonials = () => {
                 viewport={{ once: true }}
                 className="text-center text-white"
               >
-                <p className="text-4xl font-bold">{stat.value}</p>
-                <p className="opacity-80">{stat.label}</p>
+                <p className="text-4xl md:text-5xl font-bold font-display mb-2">{stat.value}</p>
+                <p className="opacity-80 text-sm uppercase tracking-wider">{stat.label}</p>
               </motion.div>
             ))}
           </div>
@@ -65,7 +65,7 @@ const Testimonials = () => {
 
       {/* Featured Testimonial Slider */}
       <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -132,7 +132,7 @@ const Testimonials = () => {
 
       {/* All Testimonials Grid */}
       <section className="py-20 bg-[#faf7f2]">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -163,6 +163,17 @@ const Testimonials = () => {
                 </div>
               </motion.div>
             ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <a 
+              href="https://www.sdjayur.com/wp-content/uploads/2022/09/SDJ_testimonilas.pdf" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-[#4a2c14] font-medium hover:underline"
+            >
+              Show More Testimonials (PDF) <ChevronRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>

@@ -58,7 +58,7 @@ const Treatments = () => {
 
       {/* Section Navigation */}
       <section className="py-6 bg-[#f5f0e8] sticky top-16 z-40">
-        <div className="container mx-auto px-4">
+        <div className="max-w-[1200px] mx-auto px-6">
           <div className="flex flex-wrap justify-center gap-2">
             {sections.map((section) => (
               <button
@@ -80,7 +80,7 @@ const Treatments = () => {
       {/* Basics of Ayurveda */}
       {activeSection === 'basics' && (
         <section className="py-16 bg-white">
-          <div className="container mx-auto px-4">
+          <div className="max-w-[1200px] mx-auto px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -189,8 +189,9 @@ const Treatments = () => {
       {/* Mode of Operation */}
       {activeSection === 'mode' && (
         <section className="py-16 bg-white">
-          <div className="container mx-auto px-4">
+          <div className="max-w-[1200px] mx-auto px-6">
             <h2 className="text-3xl font-bold text-[#4a2c14] text-center mb-12">Mode of Operation</h2>
+
 
             {/* Tab Navigation */}
             <div className="flex flex-wrap justify-center gap-2 mb-8">
@@ -318,8 +319,9 @@ const Treatments = () => {
       {/* Packages */}
       {activeSection === 'packages' && (
         <section className="py-16 bg-white">
-          <div className="container mx-auto px-4">
+          <div className="max-w-[1200px] mx-auto px-6">
             <h2 className="text-3xl font-bold text-[#4a2c14] text-center mb-12">Treatment Packages</h2>
+
 
             {/* Tab Navigation */}
             <div className="flex flex-wrap justify-center gap-2 mb-8">
@@ -413,7 +415,7 @@ const Treatments = () => {
       {/* Other Information */}
       {activeSection === 'info' && (
         <section className="py-16 bg-white">
-          <div className="container mx-auto px-4">
+          <div className="max-w-[1200px] mx-auto px-6">
             <h2 className="text-3xl font-bold text-[#4a2c14] text-center mb-12">Other Information</h2>
             <div className="max-w-3xl mx-auto">
               <ul className="space-y-4">

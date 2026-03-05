@@ -48,9 +48,68 @@ const About = () => {
         </div>
       </section>
 
+      {/* About Hero Intro */}
+      <section className="pt-[100px] pb-20 bg-white">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="md:w-1/2 mb-8 md:mb-10"
+          >
+            <span className="text-[#d4a84b] font-semibold tracking-[0.3em] text-xs uppercase block mb-3">About SDJ Ayurvedalaya</span>
+            <h2 className="text-[42px] font-display font-semibold text-[#4a2c14] leading-tight">About SDJ Ayurvedalaya</h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start mb-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="text-[16px] leading-[1.7] text-gray-600"
+            >
+              <p>
+                Swami Dayananda Jayavarthanavelu Ayurvedalaya, or SDJ Ayurvedalaya, is a "temple" of authentic Ayurveda, set in a pristine 16-acre environment against the Western Ghats. Surrounded by mountains and forests, the ambiance is serene and deeply healing.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="text-[16px] leading-[1.7] text-gray-600"
+            >
+              <p>
+                Since 2014, SDJ has offered authentic Ayurveda treatments, blending personalized care, a beautiful ambiance, and spacious well-maintained accommodations. In a short span, SDJ Ayurvedalaya has gained international recognition, serving patients from around the world while preserving the centuries-old Ayurveda tradition in its purest form.
+              </p>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            viewport={{ once: true }}
+            className="w-full h-[240px] md:h-[500px] rounded-[24px] overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.12)]"
+          >
+            <iframe
+              src="https://www.youtube.com/embed/SFdzR6ueFuo"
+              title="About SDJ Ayurvedalaya"
+              className="w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </motion.div>
+        </div>
+      </section>
+
       {/* Founder Section */}
       <section className="py-24 bg-white relative overflow-hidden">
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-[1200px] mx-auto px-6 relative z-10">
           <div className="grid md:grid-cols-[55%_45%] gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: 50 }}
@@ -97,7 +156,7 @@ const About = () => {
 
       {/* Doctors Section */}
       <section className="py-[100px] bg-[#f5f0e8] relative overflow-hidden">
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-[1200px] mx-auto px-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -156,44 +215,74 @@ const About = () => {
       </section>
 
       {/* Vision & Mission */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
+      <section className="py-[100px] bg-white">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-[55%_45%] md:grid-rows-[auto_auto] gap-10 items-start">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
+              className="md:col-start-1 md:row-start-1"
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-[#4a2c14] mb-4">Vision & Mission</h2>
+              <h2 className="text-[40px] font-display font-semibold text-[#4a2c14] leading-tight mb-3">Vision & Mission</h2>
+              <p className="text-[16px] leading-[1.6] text-gray-600 max-w-[520px]">
+                Founded by Pujya Swami Dayananda Saraswati, SDJ Ayurvedalaya is a sanctuary for authentic Ayurvedic healing. Located in the serene foothills of the Western Ghats near Coimbatore, Tamil Nadu, we offer traditional Panchakarma treatments in their purest form.
+              </p>
+              <div className="mt-5">
+                <Button href="/contact" variant="primary">Book your stay</Button>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="md:col-start-2 md:row-start-1"
+            >
+              <p className="text-[16px] leading-[1.6] text-gray-600 max-w-[480px] md:pt-[56px]">
+                Our 16-acre campus provides the perfect environment for healing, with lush greenery, organic gardens, and a peaceful atmosphere that promotes complete wellness of body, mind, and soul.
+              </p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
               viewport={{ once: true }}
-              className="bg-[#f5f0e8] p-8 rounded-lg mb-8"
+              className="rounded-[16px] overflow-hidden md:col-start-1 md:row-start-2"
             >
-              <h3 className="text-xl font-bold text-[#4a2c14] mb-4">Our Vision</h3>
-              <p className="text-gray-700">{visionMission.vision}</p>
+              <img
+                src="/images/team.jpg"
+                alt="SDJ Ayurvedalaya team"
+                className="w-full h-[420px] object-cover rounded-[16px]"
+              />
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
+              className="flex flex-col gap-6 h-full min-h-[420px] md:col-start-2 md:row-start-2"
             >
-              <h3 className="text-xl font-bold text-[#4a2c14] mb-4">Our Mission</h3>
-              <ul className="space-y-3">
-                {visionMission.mission.map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <span className="w-2 h-2 bg-[#4a2c14] rounded-full mt-2 flex-shrink-0" />
-                    <span className="text-gray-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="p-[28px] rounded-[16px] bg-[#f5f0e8] shadow-[0_8px_20px_rgba(0,0,0,0.05)]">
+                <h3 className="text-[26px] font-display text-[#4a2c14] mb-[10px]">Our Vision</h3>
+                <p className="text-[15px] leading-[1.6] text-gray-700">{visionMission.vision}</p>
+              </div>
+
+              <div className="p-[28px] rounded-[16px] bg-[#f5f0e8] shadow-[0_8px_20px_rgba(0,0,0,0.05)] flex-1">
+                <h3 className="text-[26px] font-display text-[#4a2c14] mb-[10px]">Our Mission</h3>
+                <ul className="space-y-3 mt-2">
+                  {visionMission.mission.map((item, index) => (
+                    <li key={index} className="flex items-start gap-3 text-[15px] leading-[1.6] text-gray-700">
+                      <span className="text-[#4a2c14] mt-0.5">•</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -202,7 +291,7 @@ const About = () => {
       {/* Sustainability */}
       <section className="py-24 bg-[#1a3a28] text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full translate-x-1/2 -translate-y-1/2" />
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-[1200px] mx-auto px-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -237,44 +326,11 @@ const About = () => {
         </div>
       </section>
 
-      {/* Location */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl font-bold text-[#4a2c14] mb-6">Our Location</h2>
-              <div className="flex items-start gap-3 mb-4">
-                <MapPin className="w-6 h-6 text-[#4a2c14] mt-1" />
-                <div>
-                  <p className="font-semibold text-lg">{location.name}</p>
-                  <p className="text-gray-600">{location.district}, {location.state}</p>
-                  <p className="text-gray-600">{location.country}</p>
-                </div>
-              </div>
-              <p className="text-gray-600 mb-6">{location.description}</p>
-              <Button href="/contact" variant="primary">Get Directions</Button>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="bg-[#f5f0e8] rounded-lg h-64 flex items-center justify-center"
-            >
-              <MapPin className="w-16 h-16 text-[#4a2c14]" />
-            </motion.div>
-          </div>
-        </div>
-      </section>
+
 
       {/* Trust Info */}
       <section className="py-16 bg-[#f5f0e8]">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-[1200px] mx-auto px-6 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
